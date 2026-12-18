@@ -331,7 +331,7 @@ export function validation(
   function keyExists(argv: Arguments, val: any): any {
     // convert string '1' to number 1
     const num = Number(val);
-    val = isNaN(num) ? val : num;
+    val = Number.isNaN(num) ? val : num;
 
     if (typeof val === 'number') {
       // check length of argv._

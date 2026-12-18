@@ -644,7 +644,7 @@ export class CommandInstance {
 
     const unparsed: string[] = [];
     Object.keys(positionalMap).forEach(key => {
-      positionalMap[key].map(value => {
+      positionalMap[key].forEach(value => {
         if (options.configuration['unknown-options-as-args'])
           options.key[key] = true;
         unparsed.push(`--${key}`);

@@ -1284,7 +1284,7 @@ export class YargsInstance {
         this.requiresArg.bind(this),
         'narg',
         keys,
-        NaN
+        Number.NaN
       );
     }
     return this;
@@ -1317,18 +1317,26 @@ export class YargsInstance {
           true
         );
         if (isPromise(parse)) {
-          parse.then(() => {
-            this.#usage.showHelp(level);
-          });
+          void parse
+            .then(() => {
+              this.#usage.showHelp(level);
+            })
+            .catch(err => {
+              this.#usage.fail(err.message, err);
+            });
           return this;
         }
       }
       // Ensure top level options/positionals have been configured:
       const builderResponse = this.#command.runDefaultBuilderOn(this);
       if (isPromise(builderResponse)) {
-        builderResponse.then(() => {
-          this.#usage.showHelp(level);
-        });
+        void builderResponse
+          .then(() => {
+            this.#usage.showHelp(level);
+          })
+          .catch(err => {
+            this.#usage.fail(err.message, err);
+          });
         return this;
       }
     }
@@ -1615,7 +1623,7 @@ export class YargsInstance {
     for (let i = 0, arg; (arg = args[i]) !== undefined; i++) {
       if (
         this.#shim.Parser.looksLikeNumber(arg) &&
-        Number.isSafeInteger(Math.floor(parseFloat(`${arg}`)))
+        Number.isSafeInteger(Math.floor(Number.parseFloat(`${arg}`)))
       ) {
         args[i] = Number(arg);
       }

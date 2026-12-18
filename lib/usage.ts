@@ -505,7 +505,7 @@ export function usage(yargs: YargsInstance, shim: PlatformShim) {
     }
 
     // Remove the trailing white spaces
-    return ui.toString().replace(/\s*$/, '');
+    return ui.toString().trimEnd();
   };
 
   // return the maximum width of a string
@@ -538,7 +538,7 @@ export function usage(yargs: YargsInstance, shim: PlatformShim) {
     // if we've enabled 'wrap' we should limit
     // the max-width of the left-column.
     if (theWrap)
-      width = Math.min(width, parseInt((theWrap * 0.5).toString(), 10));
+      width = Math.min(width, Number.parseInt((theWrap * 0.5).toString(), 10));
 
     return width;
   }
